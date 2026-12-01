@@ -31,7 +31,7 @@ dengan MySQLi Prepared Statement
 
 [mysqli_stmt_execute()] : Menghasilkan nilai yang diperiksa menggunakan percabangan if
 
-
+[mysqli_stmt_close()] : penutupan state setelah hasil eksekusi dipersika.
 
 
 === Langkah Pengujian dan Hasil Aktual ===
@@ -172,7 +172,10 @@ if (mysqli_stmt_execute($stmt)) {
     }]
 [HASIL AKTUAL : Berhasil]
 
-
+[mysqli_stmt_close()]
+[LANGKAH PENGUJIAN : 
+mysqli_stmt_close($stmt);]
+[HASIL AKTUAL : Berhasil.]
 
 
 === Riwayat Pengembangan (COMMIT) === 
@@ -189,3 +192,4 @@ if (mysqli_stmt_execute($stmt)) {
 [mysqli_prepare] : Menyiapkan statement INSERT menggunakan mysqli_prepare
 [mysqli_stmt_bind_param()] : Mengikat parameter kueri INSERT menggunakan MySQLi
 [mysqli_stmt_execute()] : Menjalankan kueri INSERT menggunakan MySQLi
+[mysqli_stmt_close()] : Menutup statement setelah proses INSERT P12
