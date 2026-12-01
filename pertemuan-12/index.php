@@ -48,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $pesan = is_string($_POST["pesan"] ?? null)
   ? trim($_POST["pesan"])
   : '';
+  
   // Checkbox dapat mengirimkan lebih dari satu nilai.
   if (!is_array($minat)) {
     foreach ($minatInput as $pilihan) {
@@ -414,14 +415,15 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript" , "PHP", "MySQL"]
 
       <section id="contact">
         <h2>Kontak</h2>
-        <?php if ($pesanKesalahan !== ''): ?>
-          <p class="form-feedback-error">
-            <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8')?>
-          </p>
+        <?php if (count($errors) > 0): ?>
+          <ul class="form-feedback-errors">
+            <?php foreach ($errors as $error): ?>
+              <li><?= bersihkan($error); ?></li>
+            <?php endforeach; ?>
 
           <?php 
           unset(
-            $_SESSION['pesanKesalahan']
+            $_SESSION['errors']
           )
           ?>
         <?php endif; ?>
