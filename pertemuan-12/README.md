@@ -21,6 +21,8 @@ dengan MySQLi Prepared Statement
 
 [Olah_Validasi_Checkbox] : Mengolah pilihan checkbox dan menyiapkan nilai data 
 
+[Pengujian_Validasi] : Menguji validasi dan menormalisasi data formulir P12
+
 === Langkah Pengujian dan Hasil Aktual ===
 
 [session] 
@@ -91,6 +93,22 @@ $errors[] = "Pilih minimal satu topik yang diminati.";
 } ]
 [HASIL AKTUAL : Berhasil. pilihan checkbox dan penyiapan nilai data sudah ditulis pada index.php]
 
+[Pengujian_Validasi]
+[LANGKAH PENGUJIAN : 
+Menginput formulir sesuai ketentuan  dan tidak sesuai ketentuan]
+[HASIL AKTUAL : Berhasil, Data formulir yang diinput berhasil masuk ke database. Berhasil. Data yang tidak sesuai ketentuan tidak terkirim
+
+Hasil Input : 
+ID : 4
+Nama : sdsd
+Email : budi@gmail.com
+Semester : 7
+Tanggal Kunjungan : 2026-12-03
+Jenis Pesan : pertanyaan
+Topik yang Diminati : HTML, CSS
+Program Studi : SI
+Pesan : sd]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -100,3 +118,4 @@ $errors[] = "Pilih minimal satu topik yang diminati.";
 [is_string] [trim] : Mengambil dan menormalisasi data formulir P12
 [$errors[]] : Menerapkan validasi sisi peladen pada formulir P12
 [Olah_Validasi_Checkbox] : Mengolah dan memvalidasi pilihan checkbox P12
+[Pengujian_Validasi] : Menguji validasi dan normalisasi data formulir P12
