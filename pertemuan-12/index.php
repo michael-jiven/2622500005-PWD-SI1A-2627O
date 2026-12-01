@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
     }
   }
-
+}
   // Validasi nama.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
     $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -142,6 +142,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $sqlInsert = "INSERT INTO tbl_kontak_2622500005 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+    if ($stmt) {
+    } else {
+      $_SESSION["form_erros"] = [
+        "Kueri penyimpanan data gagal disiapkan."
+      ];
+
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    }
   // Mengarahkan kembali browser ke halaman GET.
   header("Location: index.php#contact");
   exit;

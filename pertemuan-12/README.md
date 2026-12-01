@@ -25,6 +25,8 @@ dengan MySQLi Prepared Statement
 
 [sqlInsert] : Menambahkan record baru ke dalam tabel
 
+[mysqli_prepare] : menerima koneksi basis data dan perintah SQL sebagai parameter dan keberhasilan persiapan statement menggunakan if else
+
 === Langkah Pengujian dan Hasil Aktual ===
 [session] 
 [LANGKAH PENGUJIAN : 
@@ -116,6 +118,20 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500005 (nama, email, semester, tanggal,
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)";]
 [HASIL AKTUAL : Berhasil. Telah ditulis pada index.php setelah seluruh data berhasil divalidasi dan pilihan checkbox digabungkan]
 
+[mysqli_prepare] 
+[HASIL AKTUAL : 
+$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+    if ($stmt) {
+    } else {
+      $_SESSION["form_erros"] = [
+        "Kueri penyimpanan data gagal disiapkan."
+      ];
+
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    }]
+[HASIL AKTUAL : Berhasil. Kode telah di tulis pada index.php setelah INSERT]
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -127,3 +143,4 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500005 (nama, email, semester, tanggal,
 [Olah_Validasi_Checkbox] : Mengolah dan memvalidasi pilihan checkbox P12
 [Pengujian_Validasi] : Menguji validasi dan normalisasi data formulir P12
 [sqlInsert] : Menentukan kueri INSERT data kontak P12
+[mysqli_prepare] : Menyiapkan statement INSERT menggunakan mysqli_prepare
