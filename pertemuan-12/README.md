@@ -29,6 +29,11 @@ dengan MySQLi Prepared Statement
 
 [mysqli_stmt_bind_param()] : menghubungkan nilai variabel dengan placeholder serta menentukan tipe data setiap parameter
 
+[mysqli_stmt_execute()] : Menghasilkan nilai yang diperiksa menggunakan percabangan if
+
+
+
+
 === Langkah Pengujian dan Hasil Aktual ===
 [session] 
 [LANGKAH PENGUJIAN : 
@@ -151,7 +156,21 @@ mysqli_stmt_bind_param(
     );]
 [HASIL AKTUAL : Berhasil. Kode telah ditulis pada index.php setelah mysqli_prepare]
 
+[mysqli_stmt_execute()] 
+[LANGKAH PENGUJIAN : 
+if (mysqli_stmt_execute($stmt)) {
+      $_SESSION["status_validasi"] = "Data berhasil disimpan.";
+      unset($_SESSION["form_errors"]);
+      unset($_SESSION["old_input"]);
+    } else {
+      $_SESSION["form_errors"] = [
+        "Kueri penyimpanan data gagal dijalankan."
+      ];
 
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    }]
+[HASIL AKTUAL : Berhasil]
 
 
 
@@ -169,3 +188,4 @@ mysqli_stmt_bind_param(
 [sqlInsert] : Menentukan kueri INSERT data kontak P12
 [mysqli_prepare] : Menyiapkan statement INSERT menggunakan mysqli_prepare
 [mysqli_stmt_bind_param()] : Mengikat parameter kueri INSERT menggunakan MySQLi
+[mysqli_stmt_execute()] : Menjalankan kueri INSERT menggunakan MySQLi

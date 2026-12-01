@@ -146,7 +146,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($stmt) {
     } else {
-      $_SESSION["form_erros"] = [
+      $_SESSION["form_errors"] = [
         "Kueri penyimpanan data gagal disiapkan."
       ];
 
@@ -166,6 +166,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $prodi,
       $pesan
     );
+
+    if (mysqli_stmt_execute($stmt)) {
+      $_SESSION["status_validasi"] = "Data berhasil disimpan.";
+      unset($_SESSION["form_errors"]);
+      unset($_SESSION["old_input"]);
+    } else {
+      $_SESSION["form_errors"] = [
+        "Kueri penyimpanan data gagal dijalankan."
+      ];
+
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    }
   // Mengarahkan kembali browser ke halaman GET.
   header("Location: index.php#contact");
   exit;
