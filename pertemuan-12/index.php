@@ -2,7 +2,6 @@
 session_start();
 
 require_once("fungsi.php");
-
 require_once("koneksi.php");
 
 $sql = "SELECT * FROM tbl_kontak_2622500005";
