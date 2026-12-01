@@ -19,6 +19,8 @@ dengan MySQLi Prepared Statement
 
 [$errros[]] : Menerapkan validasi sisi peladen pada formulir P12
 
+[Olah_Validasi_Checkbox] : Mengolah pilihan checkbox dan menyiapkan nilai data 
+
 === Langkah Pengujian dan Hasil Aktual ===
 
 [session] 
@@ -72,6 +74,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {]
 $pesanKesalahan  = $errors[] ]
 [HASIL AKTUAL : Berhasil. seluruh variabel $pesanKesalahan untuk sisi peladen telah diganti menjadi $error]
 
+[Olah_Validasi_Checkbox]
+[LANGKAH PENGUJIAN : 
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+if (is_array($minatInput)) {
+foreach ($minatInput as $pilihan) {
+if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+$minatValid[] = $pilihan;
+}
+}
+}
+// Validasi topik yang diminati.
+if (count($minatValid) === 0) {
+$errors[] = "Pilih minimal satu topik yang diminati."; 
+} ]
+[HASIL AKTUAL : Berhasil. pilihan checkbox dan penyiapan nilai data sudah ditulis pada index.php]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -80,3 +99,4 @@ $pesanKesalahan  = $errors[] ]
 [$errors] : Menambahkan pemeriksaan metode POST pada P12
 [is_string] [trim] : Mengambil dan menormalisasi data formulir P12
 [$errors[]] : Menerapkan validasi sisi peladen pada formulir P12
+[Olah_Validasi_Checkbox] : Mengolah dan memvalidasi pilihan checkbox P12

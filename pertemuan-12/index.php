@@ -50,7 +50,81 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   : '';
   // Checkbox dapat mengirimkan lebih dari satu nilai.
   if (!is_array($minat)) {
-    $minat = [];
+    foreach ($minatInput as $pilihan) {
+      if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+        $minatValid[] = $pilihan;
+      }
+    }
+  }
+
+  if(strlen($nama) < 3 || strlen($nama) > 50) {
+    $errors[] = "Nama lengkap harus memiliki panjang antara 3 hingga 50 karakter.";
+  }
+
+  if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Format email tidak valid.";
+  }
+
+  $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+
+  if($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+    $errors[] = "Semester harus berupa bilangan bulat antara 1 dan 14.";
+  }
+
+  $tanggalValid = false;
+
+  if(preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+    $bagianTanggal = explode('-', $tanggal);
+
+    $tanggalValid = checkdate(
+      (int) $bagianTanggal[1],
+      (int) $bagianTanggal[2],
+      (int) $bagianTanggal[0]
+    );
+  }
+
+  if(!$tanggalValid) {
+    $errors[] = "Tanggal kunjungan tidak valid.";
+  }
+  
+  if(!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+    $errors[] = "Jenis pesan tidak valid.";
+  }
+
+  if(count($minatValid) === 0) {
+    $errors[] = "Pilih minimal satu topik yang diminati.";
+  }
+
+  if (!in_array($prodi, ["SI", "TI", "BD", "PTI"], true)) {
+    $errors[] = "Program studi tidak valid.";
+  }
+
+  if(pesan === "" || strlen($pesan) > 300) {
+    $errors[] = "Pesan wajib diisi dan tidak boleh lebih dari 300 karakter.";
+  }
+  if(count($minatValid) === 0) {
+    $errors[] = "Pilih minimal satu topik yang diminati.";
+  }
+
+  $oldInput = [
+    "nama"        => $nama,
+    "email"       => $email,
+    "semester"    => $semesterForm,
+    "tanggal"     => $tanggal,
+    "jenis_pesan" => $jenisPesan,
+    "minat"       => $minatValid,
+    "prodi"       => $prodi,
+    "pesan"       => $pesan,
+  ];
+
+  if (count($errors) > 0) {
+    $_SESSION["errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+
+    header("Location: index.php#contact");
+    exit;
+  } else {
+    $minat = implode(", ", $minatValid);
   }
 
   // Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
@@ -60,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     "semester"    => $semesterForm,
     "tanggal"     => $tanggal,
     "jenis_pesan" => $jenisPesan,
-    "minat"       => $minat,
+    "minat"       => $minatValid,
     "prodi"       => $prodi,
     "pesan"       => $pesan,
   ];
@@ -80,7 +154,9 @@ if (isset($_POST['nama'])){
   $jenisPesan = $_POST['jenis_pesan'] ?? '';
   $prodi = $_POST['prodi'] ?? '';
   $pesan = $_POST['pesan'] ?? '';
-  $minat = $_POST['minat'] ?? [];
+  $minatInput = $_POST['minat'] ?? [];
+  $minatValid = [];
+
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (trim($nama ?? '') === ''){
@@ -111,7 +187,7 @@ if (isset($_POST['nama'])){
       $errors[] .= 'Pesan wajib diisi.' ;
     }
 
-    if (empty($minat)) {
+    if (empty($minatValid)) {
       $errors[] .= 'Minat wajib dipilih minimal satu.' ;
     }
 
@@ -142,10 +218,10 @@ if (isset($_POST['nama'])){
 
     $minatDiizinkan = ['HTML', 'CSS'];
 
-    if (!is_array($minat)) {
+    if (!is_array($minatValid)) {
       $errors[] .= 'Format pilihan topik tidak valid. ';
     } else {
-      foreach ($minat as $topik) {
+      foreach ($minatValid as $topik) {
         if (!in_array($topik, $minatDiizinkan, true)) {
           $errors[] .= 'Pilihan topik tidak valid.' ;
           break;
@@ -163,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $_SESSION['tanggal'] = $tanggal;
   $_SESSION['jenis_pesan'] = $jenisPesan;
   $_SESSION['prodi'] = $prodi;
-  $_SESSION['minat'] = $minat;
+  $_SESSION['minat'] = $minatValid;
   $_SESSION['pesan'] = $pesan;
 
   header('Location: index.php');
