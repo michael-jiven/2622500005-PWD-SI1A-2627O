@@ -27,6 +27,8 @@ dengan MySQLi Prepared Statement
 
 [mysqli_prepare] : menerima koneksi basis data dan perintah SQL sebagai parameter dan keberhasilan persiapan statement menggunakan if else
 
+[mysqli_stmt_bind_param()] : menghubungkan nilai variabel dengan placeholder serta menentukan tipe data setiap parameter
+
 === Langkah Pengujian dan Hasil Aktual ===
 [session] 
 [LANGKAH PENGUJIAN : 
@@ -132,6 +134,28 @@ $stmt = mysqli_prepare($koneksi, $sqlInsert);
       unset($_SESSION["status_validasi"]);
     }]
 [HASIL AKTUAL : Berhasil. Kode telah di tulis pada index.php setelah INSERT]
+
+[mysqli_stmt_bind_param()]
+[LANGKAH PENGUJIAN : 
+mysqli_stmt_bind_param(
+      $stmt,
+      "ssisssss",
+      $nama,
+      $email,
+      $semesterForm,
+      $tanggal,
+      $jenisPesan,
+      $minat,
+      $prodi,
+      $pesan
+    );]
+[HASIL AKTUAL : Berhasil. Kode telah ditulis pada index.php setelah mysqli_prepare]
+
+
+
+
+
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -144,3 +168,4 @@ $stmt = mysqli_prepare($koneksi, $sqlInsert);
 [Pengujian_Validasi] : Menguji validasi dan normalisasi data formulir P12
 [sqlInsert] : Menentukan kueri INSERT data kontak P12
 [mysqli_prepare] : Menyiapkan statement INSERT menggunakan mysqli_prepare
+[mysqli_stmt_bind_param()] : Mengikat parameter kueri INSERT menggunakan MySQLi

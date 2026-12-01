@@ -153,6 +153,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
+
+    mysqli_stmt_bind_param(
+      $stmt,
+      "ssisssss",
+      $nama,
+      $email,
+      $semesterForm,
+      $tanggal,
+      $jenisPesan,
+      $minat,
+      $prodi,
+      $pesan
+    );
   // Mengarahkan kembali browser ke halaman GET.
   header("Location: index.php#contact");
   exit;
