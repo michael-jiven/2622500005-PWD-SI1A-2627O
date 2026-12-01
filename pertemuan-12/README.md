@@ -23,8 +23,9 @@ dengan MySQLi Prepared Statement
 
 [Pengujian_Validasi] : Menguji validasi dan menormalisasi data formulir P12
 
-=== Langkah Pengujian dan Hasil Aktual ===
+[sqlInsert] : Menambahkan record baru ke dalam tabel
 
+=== Langkah Pengujian dan Hasil Aktual ===
 [session] 
 [LANGKAH PENGUJIAN : 
 <?php
@@ -109,6 +110,12 @@ Topik yang Diminati : HTML, CSS
 Program Studi : SI
 Pesan : sd]
 
+[sqlInsert]
+[LANGKAH PENGUJIAN : 
+$sqlInsert = "INSERT INTO tbl_kontak_2622500005 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";]
+[HASIL AKTUAL : Berhasil. Telah ditulis pada index.php setelah seluruh data berhasil divalidasi dan pilihan checkbox digabungkan]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -119,3 +126,4 @@ Pesan : sd]
 [$errors[]] : Menerapkan validasi sisi peladen pada formulir P12
 [Olah_Validasi_Checkbox] : Mengolah dan memvalidasi pilihan checkbox P12
 [Pengujian_Validasi] : Menguji validasi dan normalisasi data formulir P12
+[sqlInsert] : Menentukan kueri INSERT data kontak P12
