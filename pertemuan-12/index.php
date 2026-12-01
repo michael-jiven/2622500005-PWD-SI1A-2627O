@@ -183,10 +183,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 
   // Mengarahkan kembali browser ke halaman GET.
-  h
+  header("Location: index.php#contact");
+  exit();
 }
 
-// P12: Mengambil pesan sementara dari session setelah redirect.
+$_SESSION["status_validasi"] = 
+  "Data berhasil disimpan ke databse.";
+
+  // P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];

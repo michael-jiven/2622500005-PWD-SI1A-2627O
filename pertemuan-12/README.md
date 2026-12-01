@@ -35,10 +35,14 @@ dengan MySQLi Prepared Statement
 
 [implementasi_INSERT] : Pengujian untuk memastikan data fomrulir dapat disimpan ke tabel tbl_kontak_2622500005.
 
+[PRG] : Pengalihan permintaan POST ke halaman GET menggunakan header("Location: index.php#contact") dan exit, agar data tidak terkirim ulang saat halaman dimuat ulang.
+
+[flash_message] : Penyimpanan pesan sementara pada session ($_SESSION["status_validasi"] untuk pesan berhasil dan $_SESSION["form_errors"] untuk pesan kesalahan), diambil setelah redirect lalu dihapus dengan unset() agar hanya tampil satu kali.
+
+[old_input] : Penyimpanan nilai formulir ke $_SESSION["old_input"] ketika validasi atau penyimpanan gagal, lalu ditampilkan kembali pada formulir dan diamankan menggunakan htmlspecialchars()
 
 
-
-=== Langkah Pengujian dan Hasil Aktual ===
+=== LANGKAH PENGUJIAN DAN HASIL ATKUAL ===
 [session] 
 [LANGKAH PENGUJIAN : 
 <?php
@@ -174,18 +178,47 @@ if (mysqli_stmt_execute($stmt)) {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }]
-[HASIL AKTUAL : Berhasil]
+[HASIL AKTUAL : Berhasil. Kode telah ditulis pada index.php setelah mysqli_stmt_bind_param()]
 
 [mysqli_stmt_close()]
 [LANGKAH PENGUJIAN : 
 mysqli_stmt_close($stmt);]
-[HASIL AKTUAL : Berhasil.]
+[HASIL AKTUAL : Berhasil. Kode telah ditulis pada index.php setelah mysqli_stmt_execute()]
 
 [implementasi_INSERT]
-[LANGKAH AKTUAL : Membuka laragon - klik Start pada laragon - buka http://2622500005-PWD-SI1A-2627O/pertemuan-12/index.php - mengisi selruuh elemen formulir dengan data valid - kirim dan periksa pesan yang ditampilkan - buka phpMyAdmin - database db_pwd_262250005 - tbl_kontak_2622500005 - cek pesan yang tersimpan pada aplikasi dalam session]
+[LANGKAH AKTUAL : 
+1. Membuka laragon 
+2. klik Start pada laragon 
+3. buka http://2622500005-PWD-SI1A-2627O/pertemuan-12/index.php 
+4. mengisi selruuh elemen formulir dengan data valid 
+5. kirim dan periksa pesan yang ditampilkan 
+6. buka phpMyAdmin 
+7. database db_pwd_262250005  
+8. tbl_kontak_2622500005 
+9. cek pesan yang tersimpan pada aplikasi dalam session]
 [HASIL AKTUAL : Berhasil. "Data berhasil disimpan ke database"]
 
-=== Riwayat Pengembangan (COMMIT) === 
+[PRG]
+[LANGKAH AKTUAL : 
+1. Laragon, klik start
+2. http://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php
+3. Isi selruuh formulir dengan data valid - Kirim
+4. Periksa perambanan dialihkan kembali ke index.php bagian kontak
+5. phpMyAdmin - database db_pwd_2622500005 - tabel tbl_kontak_2622500005 - periksa data yang baru diinput
+6. Refresh halaman
+7. Periksa peramban tidak minta kriim ulang data POST dan data ganda]
+[HASIL AKTUAL : Berhasil. Setelah formulri dikirim, halaman dialihkan ke GET (index.php#contact). Saat halaman dimuat ulang, tidak ada pengiriman ulang data POST dan jumlah data pada tabel tetap 1]
+
+[flash_message]
+[LANGKAH PENGUJIAN : 
+1. Laragon, klik start
+2. http://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php
+3. Isi seluruh formulir dengan data valid - Kirim
+4. Periksa pesan berhasil tampil di bagian formulir kontak.
+5. Refresh page - periksa pesan keberhasilan hilang/masih ada]
+[HASIL AKTUAL : Berhasil. Pesan "Data berhasil disimpan." tampil satu kali setelah pengalihan, hilang ketika di refresh]
+
+=== RIWAYAT PENGEMBANGAN (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
 [db_pwd_2622500005] : Memeriksa kesiapan basis data dan tabel kontak P12
@@ -201,3 +234,4 @@ mysqli_stmt_close($stmt);]
 [mysqli_stmt_execute()] : Menjalankan kueri INSERT menggunakan MySQLi
 [mysqli_stmt_close()] : Menutup statement setelah proses INSERT P12
 [implementasi_INSERT] : Menguji penyimpanan data dan pengangan INSERT P12
+[PRG] [flash_message] : Menerapkan PRG flash message dan old input P12
