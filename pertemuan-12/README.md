@@ -11,6 +11,8 @@ dengan MySQLi Prepared Statement
 
 [session] : Mengaktifkan session pada index.php
 
+[$errors] : Larik untuk menampung pesan kesalahan hasil validasi.
+
 === Langkah Pengujian dan Hasil Aktual ===
 
 [session] 
@@ -22,8 +24,15 @@ require_once("fungsi.php");
 require_once("koneksi.php");]
 [HASIL AKTUAL : Berhasil. session telah ditulis pada index.php]
 
+[$errors]
+[LANGKAH PENGUJIAN : 
+$errors = []; pada
+if ($_SERVER["REQUEST_METHOD"] === "POST") {]
+[HASIL AKTUAL : Berhasil. $errors ditulis di atas request method post pada index.php]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
 [db_pwd_2622500005] : Memeriksa kesiapan basis data dan tabel kontak P12
 [session] : Mengaktifkan session pada halaman utama P12
+[$errors] : Menambahkan pemeriksaan metode POST pada P12

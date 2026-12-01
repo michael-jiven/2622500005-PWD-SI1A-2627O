@@ -20,6 +20,7 @@ echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>";
 
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $nama = trim((string) ($_POST["nama"] ?? ""));
   $email = trim((string) ($_POST["email"] ?? ""));
