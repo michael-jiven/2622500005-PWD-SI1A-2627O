@@ -13,6 +13,10 @@ dengan MySQLi Prepared Statement
 
 [$errors] : Larik untuk menampung pesan kesalahan hasil validasi.
 
+[is_string] : pemeriksaan nilai teks pada formulir
+
+[trim] : penghilangan spasi pada awal dan akhir input pada formulir
+
 === Langkah Pengujian dan Hasil Aktual ===
 
 [session] 
@@ -30,9 +34,41 @@ $errors = []; pada
 if ($_SERVER["REQUEST_METHOD"] === "POST") {]
 [HASIL AKTUAL : Berhasil. $errors ditulis di atas request method post pada index.php]
 
+[is_string] [trim]
+[LANGKAH PENGUJIAN : 
+ $nama = is_string($_POST["nama"] ?? null)
+  ? trim($_POST["nama"])
+  : '';
+  $email = is_string($_POST["email"] ?? null)
+  ? trim($_POST["email"])
+  : '';
+
+  $semesterForm = is_string($_POST["semester"] ?? null)
+  ? trim($_POST["semester"])
+  : '';
+
+  $tanggal = is_string($_POST["tanggal"] ?? null)
+  ? trim($_POST["tanggal"])
+  : '';
+
+  $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+  ? trim($_POST["jenis_pesan"])
+  : '';
+
+  $prodi = is_string($_POST["prodi"] ?? null)
+  ? trim($_POST["prodi"])
+  : '';
+
+  $pesan = is_string($_POST["pesan"] ?? null)
+  ? trim($_POST["pesan"])
+  : '';
+  pada index.php setelah if ($_SERVER["REQUEST_METHOD"] === "POST") {] ]
+[HASIL AKTUAL : Berhasil. is_string dan trim telah ditulis pada index.php]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
 [db_pwd_2622500005] : Memeriksa kesiapan basis data dan tabel kontak P12
 [session] : Mengaktifkan session pada halaman utama P12
 [$errors] : Menambahkan pemeriksaan metode POST pada P12
+[is_string] [trim] : Mengambil dan menormalisasi data formulir P12
