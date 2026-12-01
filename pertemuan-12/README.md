@@ -17,6 +17,8 @@ dengan MySQLi Prepared Statement
 
 [trim] : penghilangan spasi pada awal dan akhir input pada formulir
 
+[$errros[]] : Menerapkan validasi sisi peladen pada formulir P12
+
 === Langkah Pengujian dan Hasil Aktual ===
 
 [session] 
@@ -65,6 +67,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {]
   pada index.php setelah if ($_SERVER["REQUEST_METHOD"] === "POST") {] ]
 [HASIL AKTUAL : Berhasil. is_string dan trim telah ditulis pada index.php]
 
+[$erros[]] 
+[LANGKAH PENGUJIAN : 
+$pesanKesalahan  = $errors[] ]
+[HASIL AKTUAL : Berhasil. seluruh variabel $pesanKesalahan untuk sisi peladen telah diganti menjadi $error]
+
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
 [https://localhost/2622500005-PWD-SI1A-2627O/pertemuan-12/index.php] : Menyiapkan  direktori dan lingkungan pengembangan pertemuan-12
@@ -72,3 +79,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {]
 [session] : Mengaktifkan session pada halaman utama P12
 [$errors] : Menambahkan pemeriksaan metode POST pada P12
 [is_string] [trim] : Mengambil dan menormalisasi data formulir P12
+[$errors[]] : Menerapkan validasi sisi peladen pada formulir P12

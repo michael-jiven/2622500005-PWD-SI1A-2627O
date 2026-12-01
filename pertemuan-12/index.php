@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 $nama = "";
-$pesanKesalahan = '';
+$errors = '';
 if (isset($_POST['nama'])){
   $nama = $_POST['nama'];
   $email = $_POST['email'] ?? '';
@@ -84,35 +84,35 @@ if (isset($_POST['nama'])){
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (trim($nama ?? '') === ''){
-      $pesanKesalahan .= 'Nama lengkap wajib diisi. ' ; 
+      $errors[] .= 'Nama lengkap wajib diisi. ' ; 
     }
 
     if (trim($email) === '') {
-      $pesanKesalahan .= 'Email wajib diisi.' ;
+      $errors[] .= 'Email wajib diisi.' ;
     }
 
     if (trim($semesterForm) === '') {
-      $pesanKesalahan .= 'Semester wajib diisi.' ; 
+      $errors[] .= 'Semester wajib diisi.' ; 
     }
 
     if (trim($tanggal) === '') {
-      $pesanKesalahan .= 'Tanggal kunjungan wajib diisi.' ;
+      $errors[]  .= 'Tanggal kunjungan wajib diisi.' ;
     }
 
     if ($jenisPesan === '') {
-      $pesanKesalahan .= 'Jenis pesan wajib dipilih.' ;
+      $errors[] .= 'Jenis pesan wajib dipilih.' ;
     }
 
     if ($prodi === '') {
-      $pesanKesalahan .= 'Program studi wajib dipilih.' ;
+      $errors[] .= 'Program studi wajib dipilih.' ;
     }
 
     if (trim($pesan) === '') {
-      $pesanKesalahan .= 'Pesan wajib diisi.' ;
+      $errors[] .= 'Pesan wajib diisi.' ;
     }
 
     if (empty($minat)) {
-      $pesanKesalahan .= 'Minat wajib dipilih minimal satu.' ;
+      $errors[] .= 'Minat wajib dipilih minimal satu.' ;
     }
 
     if (trim($semesterForm) !== '') {
@@ -122,34 +122,32 @@ if (isset($_POST['nama'])){
       );
 
       if (
-        $semesterValid === false ||
-        $semesterValid < 1 ||
-        $semesterValid > 14
+        $semesterValid === false || $semesterValid < 1 || $semesterValid > 14
       ) {
-        $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1 dan 14.' ;
+        $errors[] .= 'Semester harus berupa bilangan bulat antara 1 dan 14.' ;
       }
     }
     if (trim($email) !== '') {
       if(filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-        $pesanKesalahan .= 'Format email tidak valid.' ;
+        $errors[] .= 'Format email tidak valid.' ;
       }
     }
     if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
-      $pesanKesalahan .= 'Jenis pesan tidak valid. ';
+      $errors[] .= 'Jenis pesan tidak valid. ';
     }
 
     if (!in_array($prodi, ['SI', 'TI', 'BD', 'PTI'], true)) {
-      $pesanKesalahan .= 'Program studi tidak valid.' ;
+      $errors[] .= 'Program studi tidak valid.' ;
     }
 
     $minatDiizinkan = ['HTML', 'CSS'];
 
     if (!is_array($minat)) {
-      $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
+      $errors[] .= 'Format pilihan topik tidak valid. ';
     } else {
       foreach ($minat as $topik) {
         if (!in_array($topik, $minatDiizinkan, true)) {
-          $pesanKesalahan .= 'Pilihan topik tidak valid.' ;
+          $errors[] .= 'Pilihan topik tidak valid.' ;
           break;
         }
       }
@@ -157,7 +155,7 @@ if (isset($_POST['nama'])){
   }
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $_SESSION['pesanKesalahan'] = $pesanKesalahan;
+  $_SESSION['errors'] = $errors;
 
   $_SESSION['nama'] = $nama;
   $_SESSION['email'] = $email;
@@ -172,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   exit;
 }
 
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
+$errors = $_SESSION['errors'] ?? [];
 
 $nama = $_SESSION['nama'] ?? '';
 $email = $_SESSION['email'] ?? '';
