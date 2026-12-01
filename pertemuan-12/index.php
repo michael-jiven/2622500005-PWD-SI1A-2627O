@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
     }
   }
-}
+
   // Validasi nama.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
     $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -145,6 +145,33 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
     if ($stmt) {
+      mysqli_stmt_bind_param(
+        $stmt,
+        "ssisssss",
+        $nama,
+        $email,
+        $semesterForm,
+        $tanggal,
+        $jenisPesan,
+        $minat,
+        $prodi,
+        $pesan
+      );
+
+      if (mysqli_stmt_execute($stmt)) {
+        $_SESSION["status_validasi"] = "Data berhasil disimpan.";
+        unset($_SESSION["form_errors"]);
+        unset($_SESSION["old_input"]);
+      } else {
+        $_SESSION["form_errors"] = [
+          "Kueri penyimpanan data gagal dijalankan."
+        ];
+
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      }
+
+      mysqli_stmt_close($stmt);
     } else {
       $_SESSION["form_errors"] = [
         "Kueri penyimpanan data gagal disiapkan."
@@ -153,37 +180,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
+  }
 
-    mysqli_stmt_bind_param(
-      $stmt,
-      "ssisssss",
-      $nama,
-      $email,
-      $semesterForm,
-      $tanggal,
-      $jenisPesan,
-      $minat,
-      $prodi,
-      $pesan
-    );
-
-    if (mysqli_stmt_execute($stmt)) {
-      $_SESSION["status_validasi"] = "Data berhasil disimpan.";
-      unset($_SESSION["form_errors"]);
-      unset($_SESSION["old_input"]);
-    } else {
-      $_SESSION["form_errors"] = [
-        "Kueri penyimpanan data gagal dijalankan."
-      ];
-
-      $_SESSION["old_input"] = $oldInput;
-      unset($_SESSION["status_validasi"]);
-    }
-
-    mysqli_stmt_close($stmt);
   // Mengarahkan kembali browser ke halaman GET.
-  header("Location: index.php#contact");
-  exit;
+  h
 }
 
 // P12: Mengambil pesan sementara dari session setelah redirect.

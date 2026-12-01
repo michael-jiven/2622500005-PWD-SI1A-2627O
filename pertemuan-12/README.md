@@ -33,6 +33,10 @@ dengan MySQLi Prepared Statement
 
 [mysqli_stmt_close()] : penutupan state setelah hasil eksekusi dipersika.
 
+[implementasi_INSERT] : Pengujian untuk memastikan data fomrulir dapat disimpan ke tabel tbl_kontak_2622500005.
+
+
+
 
 === Langkah Pengujian dan Hasil Aktual ===
 [session] 
@@ -177,6 +181,9 @@ if (mysqli_stmt_execute($stmt)) {
 mysqli_stmt_close($stmt);]
 [HASIL AKTUAL : Berhasil.]
 
+[implementasi_INSERT]
+[LANGKAH AKTUAL : Membuka laragon - klik Start pada laragon - buka http://2622500005-PWD-SI1A-2627O/pertemuan-12/index.php - mengisi selruuh elemen formulir dengan data valid - kirim dan periksa pesan yang ditampilkan - buka phpMyAdmin - database db_pwd_262250005 - tbl_kontak_2622500005 - cek pesan yang tersimpan pada aplikasi dalam session]
+[HASIL AKTUAL : Berhasil. "Data berhasil disimpan ke database"]
 
 === Riwayat Pengembangan (COMMIT) === 
 [pertemuan-11] : Menyalin artefak pertemuan-11 ke pertemuan-12 sebagai baseline
@@ -193,3 +200,4 @@ mysqli_stmt_close($stmt);]
 [mysqli_stmt_bind_param()] : Mengikat parameter kueri INSERT menggunakan MySQLi
 [mysqli_stmt_execute()] : Menjalankan kueri INSERT menggunakan MySQLi
 [mysqli_stmt_close()] : Menutup statement setelah proses INSERT P12
+[implementasi_INSERT] : Menguji penyimpanan data dan pengangan INSERT P12
