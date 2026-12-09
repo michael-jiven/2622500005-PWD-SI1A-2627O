@@ -1,8 +1,9 @@
-P5 - JavaScript Dasar, DOM, Event, dan Validasi Sisi Klien
+## P5 - JavaScript Dasar, DOM, Event, dan Validasi Sisi Klien
 Deskripsi
 Dokumentasi pengembangan halaman web pada P5, meliputi JavaScript, DOM, event listener, interaksi
 navigasi, dan validasi formulir sisi klien.
-Fitur dan Pengembangan
+
+# Fitur dan Pengembangan
 [console.log]: Perubahan pada JavaScript Internal yaitu memunculkan string "JavaScript Berhasil Dijalankan." pada WebDev
 [<script>]: Menghubungkan JavaScript Ekstenal pada index.html
 [addEventListener]: Mendaftarkan event listener pada suatu element HTML.
@@ -12,7 +13,7 @@ Fitur dan Pengembangan
 [EventReset]: Peristiwa yang terjadi ketika pengguna melakukan reset pada formulir.
 [EventObject]: Object yang disediakan oleh peramban ketika suatu event terjadi.
 
-LANGKAH PENGUJIAN DAN HASIL AKTUAL 
+# LANGKAH PENGUJIAN DAN HASIL AKTUAL 
 [console.log]: 
 [LANGKAH PENGUJIAN : Memasukkan string "JavaScript berhasil dijalankan."] 
 HASIL AKTUAL : JavaScript berhasil dijalankan]
@@ -56,7 +57,7 @@ HASIL AKTUAL : JavaScript berhasil dijalankan]
     console.log(event);
 });]
 
-Riwayat Pengembangan
+# Riwayat Pengembangan
 [Siapkan baseline p5 dari artefak P4]: Menyalin index.html, img, style.css ke Pertemuan 5
 [console.log Javascript]: Tes apakah string "JavaScript berhasil dijalankan" muncul pada WebDev
 [addEventListener]: Mendaftarkan event listener pada elemen HTML
