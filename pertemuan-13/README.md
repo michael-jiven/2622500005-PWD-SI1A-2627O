@@ -20,6 +20,7 @@
 
 [Menampilkan_Nilai_Awal_Input_Teks_Textarea] : Menampilkan nilai awal input teks dan textarea pada formulir
 
+[Menampilkan_Pilihan_Radio_Checkbox_Select] : Menampilkan pilihan radio, checkbox, select berdasarkan nilai yang sesuai dengan mode formulir. 
 
 
 
@@ -101,8 +102,8 @@ tautan Edit : <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">E
 **Hasil pemeriksaan tautan Edit:**
 | ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
 | 1 | Dipilih | `id=1` | Sesuai | http://localhost/2622500005-PWD-SI1A-2627O/pertemuan-13/index.php?id=1#contact
-| 9 | Dipilih | `id=9` | [Sesuai/Tidak sesuai] |
-| 10 | Dipilih | `id=10` | [Sesuai/Tidak sesuai] |
+| 9 | Dipilih | `id=9` | [Sesuai ] |
+| 10 | Dipilih | `id=10` | [Sesuai ] |
 **Contoh URL yang dihasilkan:**
 - Record ID 9: `index.php?id=9#contact`
 - Record ID 10: `index.php?id=10#contact`
@@ -343,7 +344,45 @@ elemen.]
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak ada]
 
+[Menampilkan_Pilihan_Radio_Checkbox_Select] 
+[LANGKAH PENGUJIAN : 
 
+---kode---
+Radio : 
+<?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
+<?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?
+
+Checkbox : 
+<?= in_array("HTML", $minatForm, true) ? "checked" : "" ?>
+…
+<?= in_array("CSS", $minatForm, true) ? "checked" : "" ?>
+
+Select : 
+<option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+<option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+<option value="BD" <?= ($nilaiForm["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
+<option value="PTI" <?= ($nilaiForm["prodi"] ?? "") === "PTI" ? "selected" : "" ?>>Pendidikan Teknologi Informasi</option>]
+[HASIL AKTUAL : 
+**Data pilihan pada record yang diuji:**
+- ID record: [1]
+- Jenis pesan: [saran]
+- Minat: [CSS]
+- Program studi: [Bisnis Digital]
+**Hasil pemeriksaan formulir edit:**
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | [Nilai record] | [ Sesuai ] |
+| Checkbox HTML | [Dipilih ] | [Sesuai ] |
+| Checkbox CSS | [Dipilih ] | [Sesuai ] |
+| Select program studi | [Nilai record] | [Sesuai ] |
+**Pemeriksaan formulir tambah:**
+- Radio jenis pesan: [Sesuai ]
+- Checkbox minat: [Sesuai ]
+- Select program studi: [Sesuai ]
+**Catatan hasil pengujian:**
+Pilihan ayng ditampilkan pada formulir edit sesuai dengna data record dan mekanisme old input pada formulir tambah tetap berfungsi
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak ada
 
 
 
@@ -364,3 +403,4 @@ elemen.]
 [Penentuan_Sumber_Nilai_Formulir_Mode] : Menentukan sumber nilai formulir tambah dan edit P13
 [Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : Menyiapkan data minat untuk prefill checkbox P13
 [Menampilkan_Nilai_Awal_Input_Teks_Textarea] : Menampilkan nilai awal input dan textarea formulir edit P13
+[Menampilkan_Pilihan_Radio_Checkbox_Select] : Menampilkan pilihan radio checkbox dan select formulir edit P13

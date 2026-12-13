@@ -210,17 +210,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         unset($_SESSION["form_errors"]);
         unset($_SESSION["old_input"]);
 
-        // P13 : Menentukan mode formulir dan status record
-        $modeEdit = isset($_GET["id"]);
-        $recordDitemukan = ($dataEdit !== null);
-
-        // Menentukan sumber nilai awal formulir
-        $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-
-        // Mengubah data minat dari database menjadi larik. 
-        $minatForm = $recordDitemukan
-          ? array_map("trim", explode(",", $dataEdit["minat"]))
-          : ($oldInput["minat"] ?? []);
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal dijalankan : " . mysqli_stmt_error($stmt)
@@ -258,6 +247,18 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+
+// P13 : Menentukan mode formulir dan status record
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
+// Mengubah data minat dari database menjadi larik. 
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
 
 // P6
 $nim = "2622500005";
@@ -508,7 +509,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               name="jenis_pesan"
               value="pertanyaan"
               required
-              <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
+              <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
             />
             <label for="pertanyaan">Pertanyaan</label>
 
@@ -517,7 +518,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               id="saran"
               name="jenis_pesan"
               value="saran"
-              <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?>
+              <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?>
             />
             <label for="saran">Saran</label>
           </div>
@@ -530,7 +531,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               id="minat-html"
               name="minat[]"
               value="HTML"
-              <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?>
+              <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?>
             />
             <label for="minat-html">HTML</label>
 
@@ -539,7 +540,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               id="minat-css"
               name="minat[]"
               value="CSS"
-              <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?>
+              <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?>
             />
             <label for="minat-css">CSS</label>
           </div>
@@ -549,10 +550,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
             <select class="input-form" id="prodi" name="prodi" required>
               <option value="">-- Pilih Program Studi --</option>
-              <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
-              <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
-              <option value="BD" <?= ($oldInput["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
-              <option value="PTI" <?= ($oldInput["prodi"] ?? "") === "PTI" ? "selected" : "" ?>>Pendidikan Teknologi Informasi</option>
+              <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+              <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+              <option value="BD" <?= ($nilaiForm["prodi"] ?? "") === "BD" ? "selected" : "" ?>>Bisnis Digital</option>
+              <option value="PTI" <?= ($nilaiForm["prodi"] ?? "") === "PTI" ? "selected" : "" ?>>Pendidikan Teknologi Informasi</option>
             </select>
           </div>
 
