@@ -22,7 +22,7 @@
 
 [Menampilkan_Pilihan_Radio_Checkbox_Select] : Menampilkan pilihan radio, checkbox, select berdasarkan nilai yang sesuai dengan mode formulir. 
 
-
+[Menonaktifkan_Pengiriman_Formulir_Edit] : Menonaktifkan pengiriman formulir edit
 
 === LANGKAH PENGUJIAN DAN HASIL ATKUAL ===
 [Pemeriksaan_Artefak_Baseline]
@@ -384,6 +384,44 @@ Pilihan ayng ditampilkan pada formulir edit sesuai dengna data record dan mekani
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak ada
 
+[Menonaktifkan_Pengiriman_Formulir_Edit]
+[LANGKAH PENGUJIAN : 
+
+---kode---
+**pada <form>**
+<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+action="index.php" method="post" novalidate
+<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+
+**pada tombol Kirim dan Batal**
+<?php if ($modeEdit): ?>
+<p>
+Formulir edit sedang dalam tahap penyajian data.
+Penyimpanan perubahan akan diterapkan pada P14.
+</p>
+<?php else: ?>
+<button type="submit">Kirim</button>
+<button type="reset">Batal</button>
+<?php endif; ?>]
+[HASIL AKTUAL : 
+### 1. Mode Tambah
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+- Validasi JavaScript: [Berfungsi]
+### 2. Mode Edit
+- Data awal formulir: [Sesuai]
+- Tombol Kirim: [Tidak ditampilkan]
+- Tombol Batal: [Tidak ditampilkan]
+- Keterangan penyimpanan perubahan P14: [Ditampilkan]
+- Pengiriman formulir edit: [Dicegah]
+**Catatan hasil pengujian:**
+Berhasil. Pemeriksaan mode tambah dan mode edit. Ofmrulir tambah tetap berfunsi dan formuliri edit hnya digunakan untuk menampilkan data awal
+**Batas implementasi P13:**
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+pada P14.
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak Ada]
 
 
 
@@ -404,3 +442,4 @@ Pilihan ayng ditampilkan pada formulir edit sesuai dengna data record dan mekani
 [Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : Menyiapkan data minat untuk prefill checkbox P13
 [Menampilkan_Nilai_Awal_Input_Teks_Textarea] : Menampilkan nilai awal input dan textarea formulir edit P13
 [Menampilkan_Pilihan_Radio_Checkbox_Select] : Menampilkan pilihan radio checkbox dan select formulir edit P13
+[Menonaktifkan_Pengiriman_Formulir_Edit] : Menonaktifkan pengiriman formulir edit pada P13
