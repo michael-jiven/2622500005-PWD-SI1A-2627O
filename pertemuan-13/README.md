@@ -8,6 +8,8 @@
 
 [Pemeriksaan_Basis_Data_&_Tabel_Kontak] : melakukan pemeriksaan untuk memastikan basis data db_pwd_2622500005 dan tbl_kontak_2622500005 tersedia pada MySQL.
 
+[Pengujian_Primary_Key_Tautan_Edit] : pengujian pengiriman primary key melalui tautan edit
+
 
 
 
@@ -81,7 +83,29 @@ Hasil pemeriksaan:
 - Record kontak tersedia: Ya 
 Catatan: Tidak ada]
 
+[Pengujian_Primary_Key_Tautan_Edit]
+[LANGKAH PENGUJIAN : 
+tambahkan tautan Edit pada foreach $data - 
+tautan Edit : <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
 
+<?php foreach ($dataKontak as $data): ?>
+    <section>
+    <!-- Data ditampilkan di sini. -->
+        <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+        <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+        <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+[HASIL AKTUAL : 
+**Hasil pemeriksaan tautan Edit:**
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+| 1 | Dipilih | `id=1` | Sesuai | http://localhost/2622500005-PWD-SI1A-2627O/pertemuan-13/index.php?id=1#contact
+| 9 | Dipilih | `id=9` | [Sesuai/Tidak sesuai] |
+| 10 | Dipilih | `id=10` | [Sesuai/Tidak sesuai] |
+**Contoh URL yang dihasilkan:**
+- Record ID 9: `index.php?id=9#contact`
+- Record ID 10: `index.php?id=10#contact`
+**Catatan hasil pengujian:** Berhasil. Tautan Edit pada database yang muncul pada Data Kontak Dari Basis Data bisa diedit.
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak Ada]
 
 
 
@@ -107,3 +131,4 @@ Catatan: Tidak ada]
 [Pemeriksaan_Artefak_Baseline] : Pemeriksaan Artefak Baseline P12
 [Pemeriksaan_Struktur_Direktori] : Menyiapkan direktori dan lingkungan pengembagan pertemuan-13
 [Pemeriksaan_Basis_Data_&_Tabel_Kontak] : Memeriksa kesiapan basis data dan tabel kontak P13
+[Pengujian_Primary_Key_Tautan_Edit] : Menambahkan tautan edit pada data kontak P13
