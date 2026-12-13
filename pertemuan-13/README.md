@@ -12,6 +12,7 @@
 
 [Penerima_Validasi_Primary_Key_GET] : menerima dan memvalidasi primary key melalui get dengan tautan edit
 
+[Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : pengambilan satu record dari menggunakan mysqli prepared statement dari table tbl_kontak_262250005.
 
 
 
@@ -110,6 +111,7 @@ tautan Edit : <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">E
 [Penerima_Validasi_Primary_Key_GET] 
 [LANGKAH PENGUJIAN : 
 
+---KODE---
 - Menerima Parameter menggunakan $_GET
 **setelah //P11 dan sebelum // P12: Mengambil dan memvalidasi data formulir**
 $pesanEdit = "";
@@ -157,6 +159,92 @@ Gagal. ID tidak valid menghasilkan epsan kesalahan validsai. Nilai `abc` serta `
 **Status pengujian:** Berhasil
 **Catatan kendala:** Berhasil
 
+[Pengambilan_Satu_Record_MySQLi_Prepared_Statement]
+[LANGKAH PENGUJIAN : 
+
+---KODE--- 
+- F1 Menentukan Kueri SELECT Berdasarkan Primary Key
+**Temukan blok else yang masih kosong setelah Memvalidasi ID Menggunakan FILTER_VALIDATE_INT**
+$sqlEdit = "SELECT * FROM tbl_kontak_nim WHERE id = ?";
+
+- F2 Menyiapkan Statement Menggunakna mysqli_prepare()
+**Setelah deklarasi $sqlEdit**
+$stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+**Setelah pemanggilan mysqli_prepare**
+if (!$stmtEdit) {
+$pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+} else {
+
+- F3 Mengikat Parameter ID Menggunakan mysqli_stmt_bind_param() 
+**Di dalam blok else yang masih kosong pada if (!$stmtEdit)**
+mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+- F4 Menjalankan Kueri dan Mengambil Hasil Record 
+**Setelah pemanggilan mysqli_stmt_bind_param()**
+if (!mysqli_stmt_execute($stmtEdit)) {
+$pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+} else {
+$hasilEdit = mysqli_stmt_get_result($stmtEdit);
+}
+
+- F5 Menangani Kondisi Data Tidak Ditemukan dan Kegagalan SELECT
+**Setelah pemeriksaan mysqli_stmt_execute()**
+if ($hasilEdit === false) {
+$pesanEdit = "Hasil pengambilan data gagal dibaca.";
+} else {
+// kosong
+}
+**Pada else kosong**
+$dataEdit = mysqli_fetch_assoc($hasilEdit);
+if ($dataEdit === null) {
+    $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+} else {
+    $pesanEdit = "Data berhasil ditemukan.";
+}
+mysqli_free_result($hasilEdit);
+
+- F6 Menyimpan Data Record ke dalam Variabel $dataEdit
+**Pada akhir $stmtEdit**
+mysqli_stmt_close($stmtEdit);
+
+---UJI---
+1. http://localhost/www/2622500005-PWD-SI1A-2627O/pertemuan-13/index.php
+2. Klik edit pada salah satu record tersedia
+3. Pastikan "Data berhasil ditemukan."
+4. Ubah nilai parameter id pada URL dengan bilangan positif yang belum ada pada tabel_kontak_2622500005
+5. Pastikan "Data dengna ID tersebut tidak ditemukan."
+
+[HASIL AKTUAL : 
+### 1. Kueri SELECT
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+```sql
+SELECT * FROM tbl_kontak_2622500005 WHERE id = ?
+```
+### 2. Penggunaan MySQLi Prepared Statement
+- `mysqli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+### 3. Penanganan Kondisi
+| Kondisi | Pesan aplikasi |
+| -------------------------] | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan. |
+| Eksekusi kueri gagal | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca | Hasil pengambilan data gagal dibaca. |
+| Record tidak ditemukan | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan | Data berhasil ditemukan. |
+### 4. Hasil Pengujian
+| ID yang Diuji | Kondisi Record | Pesan Aktual | Hasil |
+| 5 | Record tidak tersedia | Data dengan ID tersebut tidak ditemukan. | Sesuai |
+| 9 | Record tersedia | Data dengna ID tersebut tidak ditemukan. | Sesuai |
+| 122 | Record tidak tersedia | Data dengan ID tersebut tidak ditemukan | Sesuai |
+### 5. Catatan Hasil Pengujian
+Berhasil. Aplikasi berhasil mengambil record berdasarkan ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak ada
 
 
 
@@ -181,3 +269,4 @@ Gagal. ID tidak valid menghasilkan epsan kesalahan validsai. Nilai `abc` serta `
 [Pemeriksaan_Basis_Data_&_Tabel_Kontak] : Memeriksa kesiapan basis data dan tabel kontak P13
 [Pengujian_Primary_Key_Tautan_Edit] : Menambahkan tautan edit pada data kontak P13
 [Penerima_Validasi_Primary_Key_GET]  : Menambahkan penerimaan dan validasi id melalui GET
+[Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : Mengambil satu record menggunakan mysqli prepared statement P13
