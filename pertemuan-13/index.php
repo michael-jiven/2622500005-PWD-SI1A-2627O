@@ -164,7 +164,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         unset($_SESSION["old_input"]);
       } else {
         $_SESSION["form_errors"] = [
-          "Kueri penyimpanan data gagal dijalankan."
+          "Kueri penyimpanan data gagal dijalankan : " . mysqli_stmt_error($stmt)
         ];
 
         $_SESSION["old_input"] = $oldInput;
