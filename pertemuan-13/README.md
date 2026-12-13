@@ -79,7 +79,7 @@ Hasil pemeriksaan:
 - Tabel kontak tersedia: Ya 
 - Primary key dan AUTO_INCREMENT sesuai: Ya 
 - Record kontak tersedia: Ya 
-Catatan: Tidak ada
+Catatan: Tidak ada]
 
 
 
@@ -106,4 +106,4 @@ Catatan: Tidak ada
 === RIWAYAT PENGEMBANGAN (COMMIT) ===
 [Pemeriksaan_Artefak_Baseline] : Pemeriksaan Artefak Baseline P12
 [Pemeriksaan_Struktur_Direktori] : Menyiapkan direktori dan lingkungan pengembagan pertemuan-13
-[Pemeriksaan_Basis_Data_&_Tabel_Kontak] : Menyiapkan direktori dan lingkungan pengembangan pertemuan-13
+[Pemeriksaan_Basis_Data_&_Tabel_Kontak] : Memeriksa kesiapan basis data dan tabel kontak P13
