@@ -14,7 +14,7 @@
 
 [Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : pengambilan satu record dari menggunakan mysqli prepared statement dari table tbl_kontak_262250005.
 
-
+[Penentuan_Sumber_Nilai_Formulir_Mode] : penentuan satu mode sumber nilai formulir yang membedakan mode edit (data dari $dataEdit) dan mode tambah (data dari $oldInput) pada formulri kontak tbl_kontak_2622500005
 
 
 
@@ -246,6 +246,32 @@ Berhasil. Aplikasi berhasil mengambil record berdasarkan ID dan menampilkan pesa
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak ada
 
+[Penentuan_Sumber_Nilai_Formulir_Mode]
+[LANGKAH PENGUJIAN : 
+
+---KODE---
+**setelah kode pengambilan pesan sementara dari session dan penghapusan data sementara unset($_SESSION["old_input"]);
+
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;]
+[HASIL AKTUAL : 
+**Variabel yang digunakan:**
+| Variabel | Fungsi |
+| ------------------ | ---------------------------------------------------------- |
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
+**Hasil pemeriksaan kode:**
+- Kode pengambilan `$oldInput` dari session: [Tetap tersedia]
+- Deklarasi `$modeEdit`: [Sesuai]
+- Deklarasi `$recordDitemukan`: [Sesuai] 
+**Catatan hasil pemeriksaan:** 
+Sumber nilai formulir telah diberdakan antara data record hasil SELECT dan old input.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:** Tidak Ada
 
 
 
@@ -270,3 +296,4 @@ Berhasil. Aplikasi berhasil mengambil record berdasarkan ID dan menampilkan pesa
 [Pengujian_Primary_Key_Tautan_Edit] : Menambahkan tautan edit pada data kontak P13
 [Penerima_Validasi_Primary_Key_GET]  : Menambahkan penerimaan dan validasi id melalui GET
 [Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : Mengambil satu record menggunakan mysqli prepared statement P13
+[Penentuan_Sumber_Nilai_Formulir_Mode] : Menentukan sumber nilai formulir tambah dan edit P13

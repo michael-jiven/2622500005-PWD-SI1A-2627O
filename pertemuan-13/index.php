@@ -209,6 +209,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["status_validasi"] = "Data berhasil disimpan.";
         unset($_SESSION["form_errors"]);
         unset($_SESSION["old_input"]);
+
+        // P13 : Menentukan mode formulir dan status record
+        $modeEdit = isset($_GET["id"]);
+        $recordDitemukan = ($dataEdit !== null);
+
+        // Menentukan sumber nilai awal formulir
+        $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal dijalankan : " . mysqli_stmt_error($stmt)
