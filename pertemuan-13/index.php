@@ -216,6 +216,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // Menentukan sumber nilai awal formulir
         $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
+        // Mengubah data minat dari database menjadi larik. 
+        $minatForm = $recordDitemukan
+          ? array_map("trim", explode(",", $dataEdit["minat"]))
+          : ($oldInput["minat"] ?? []);
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal dijalankan : " . mysqli_stmt_error($stmt)

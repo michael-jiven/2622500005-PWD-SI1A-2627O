@@ -16,6 +16,7 @@
 
 [Penentuan_Sumber_Nilai_Formulir_Mode] : penentuan satu mode sumber nilai formulir yang membedakan mode edit (data dari $dataEdit) dan mode tambah (data dari $oldInput) pada formulri kontak tbl_kontak_2622500005
 
+[Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : pengubahan teks minat yang dipisahkan koma pada table tbl_kontak_2622500005 menjadi larik agar setiap checkbox dapat diperiksa. 
 
 
 
@@ -273,7 +274,34 @@ Sumber nilai formulir telah diberdakan antara data record hasil SELECT dan old i
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak Ada
 
+[Pengubahan_Data_Minat_Larik_Prefill_Checkbox]
+[LANGKAH PENGUJIAN : 
 
+---kode---
+**setelah deklarasi $nilaiForm** 
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);]
+[HASIL AKTUAL :
+**Kode pengolahan:**
+```php
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
+```
+**Hasil pemeriksaan kode:**
+- Sumber data mode edit: `$dataEdit["minat"]`
+- Pemisah data: koma (`,`)
+- Fungsi pemisah teks: `explode()`
+- Fungsi penghapus spasi: `array_map("trim", ...)`
+- Sumber data mode tambah: `$oldInput["minat"]`
+**Contoh perubahan data:**
+Data teks: `HTML, CSS`
+Hasil larik: `["HTML", "CSS"]`
+**Catatan hasil pemeriksaan:**
+Kode pengolahan data minat menjadi larik untuk prefill checkbox sudah ditulis. 
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:** Tidak ada
 
 
 
@@ -297,3 +325,4 @@ Sumber nilai formulir telah diberdakan antara data record hasil SELECT dan old i
 [Penerima_Validasi_Primary_Key_GET]  : Menambahkan penerimaan dan validasi id melalui GET
 [Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : Mengambil satu record menggunakan mysqli prepared statement P13
 [Penentuan_Sumber_Nilai_Formulir_Mode] : Menentukan sumber nilai formulir tambah dan edit P13
+[Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : Menyiapkan data minat untuk prefill checkbox P13
