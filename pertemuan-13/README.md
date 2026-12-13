@@ -10,7 +10,7 @@
 
 [Pengujian_Primary_Key_Tautan_Edit] : pengujian pengiriman primary key melalui tautan edit
 
-
+[Penerima_Validasi_Primary_Key_GET] : menerima dan memvalidasi primary key melalui get dengan tautan edit
 
 
 
@@ -107,7 +107,55 @@ tautan Edit : <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">E
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak Ada]
 
+[Penerima_Validasi_Primary_Key_GET] 
+[LANGKAH PENGUJIAN : 
 
+- Menerima Parameter menggunakan $_GET
+**setelah //P11 dan sebelum // P12: Mengambil dan memvalidasi data formulir**
+$pesanEdit = "";
+$dataEdit = null;
+if (isset($_GET["id"])) {
+// Memastikan parameter ID berupa teks.
+$idInput =  
+
+- Memvalidasi ID Menggunakan FILTER_VALIDATE_INT
+**sebelum tanda kurung kurawal pada parameter menggunakan $_GET**
+
+$idValid = filter_var(
+$idInput,
+FILTER_VALIDATE_INT,
+["options" => ["min_range" => 1]]
+);
+
+- Menangani ID Tidak Valid 
+**setelah Memvalidasi ID Menggunakan FILTER_VALIDATE_INT dan masih didalam tanda kurung kurawal
+
+if ($idValid === false) {
+$pesanEdit = "ID data tidak valid.";
+} else {
+// Proses 
+}
+
+- Penampilan Pesan ID data tidak valid
+**setelah </form> dan sebelum id=hasil_kontak**
+<?php if (isset($_GET["id"])): ?>
+<p><?= bersihkan($pesanEdit); ?></p>
+<?php endif; ?> ]
+[HASIL AKTUAL : 
+**Hasil pengujian:**
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| `1.0` | Bilangan desimal | Ditolak |
+| `9` | Bilangan bulat positif | [Lolos validasi] |
+| `abc` | Bukan bilangan bulat | [Ditolak] |
+| `0` | Di bawah batas minimal 1 | [Ditolak] |
+**Contoh URL yang diuji:**
+- ID valid: `index.php?id=9#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+**Catatan hasil pengujian:**
+Gagal. ID tidak valid menghasilkan epsan kesalahan validsai. Nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid
+**Status pengujian:** Berhasil
+**Catatan kendala:** Berhasil
 
 
 
@@ -132,3 +180,4 @@ tautan Edit : <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">E
 [Pemeriksaan_Struktur_Direktori] : Menyiapkan direktori dan lingkungan pengembagan pertemuan-13
 [Pemeriksaan_Basis_Data_&_Tabel_Kontak] : Memeriksa kesiapan basis data dan tabel kontak P13
 [Pengujian_Primary_Key_Tautan_Edit] : Menambahkan tautan edit pada data kontak P13
+[Penerima_Validasi_Primary_Key_GET]  : Menambahkan penerimaan dan validasi id melalui GET
