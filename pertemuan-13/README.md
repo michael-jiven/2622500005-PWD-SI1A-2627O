@@ -18,6 +18,7 @@
 
 [Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : pengubahan teks minat yang dipisahkan koma pada table tbl_kontak_2622500005 menjadi larik agar setiap checkbox dapat diperiksa. 
 
+[Menampilkan_Nilai_Awal_Input_Teks_Textarea] : Menampilkan nilai awal input teks dan textarea pada formulir
 
 
 
@@ -303,8 +304,44 @@ Kode pengolahan data minat menjadi larik untuk prefill checkbox sudah ditulis.
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak ada
 
+[Menampilkan_Nilai_Awal_Input_Teks_Textarea]
+[LANGKAH PENGUJIAN : 
 
+---kode---
+**awal**
+Nama : value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+Email : value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+Semester : value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" 
+Tanggal : value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" 
+Textarea Pesan : value="<?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?>"]
 
+**setelah**
+Nama : value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
+Email : value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
+Semester : value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
+Tanggal : value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
+Textarea Pesan : value="<?= bersihkan($nilaiForm["pesan"] ?? "") ?>" />
+
+[HASIL AKTUAL : 
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: [Sesuai]
+- Input email: [Sesuai]
+- Input semester: [Sesuai]
+- Input tanggal: [Sesuai]
+- Textarea pesan: [Sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap penggunaan `$nilaiForm` dan `bersihkan()` pada kelima
+elemen.]
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:** Tidak ada]
 
 
 
@@ -326,3 +363,4 @@ Kode pengolahan data minat menjadi larik untuk prefill checkbox sudah ditulis.
 [Pengambilan_Satu_Record_MySQLi_Prepared_Statement] : Mengambil satu record menggunakan mysqli prepared statement P13
 [Penentuan_Sumber_Nilai_Formulir_Mode] : Menentukan sumber nilai formulir tambah dan edit P13
 [Pengubahan_Data_Minat_Larik_Prefill_Checkbox] : Menyiapkan data minat untuk prefill checkbox P13
+[Menampilkan_Nilai_Awal_Input_Teks_Textarea] : Menampilkan nilai awal input dan textarea formulir edit P13

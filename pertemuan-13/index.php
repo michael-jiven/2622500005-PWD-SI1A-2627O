@@ -453,7 +453,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               minlength="3"
               maxlength="50"
               required
-              value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+              value="<?= bersihkan($nilaiForm["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
             />
           </div>
 
@@ -467,7 +467,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               name="email"
               placeholder="nama@email.com"
               required
-              value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+              value="<?= bersihkan($nilaiForm["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
             />
           </div>
 
@@ -482,7 +482,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               min="1"
               max="14"
               required
-              value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+              value="<?= bersihkan($nilaiForm["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
             />
           </div>
 
@@ -495,7 +495,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               id="tanggal"
               name="tanggal"
               required
-              value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+              value="<?= bersihkan($nilaiForm["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
             />
           </div>
 
@@ -566,7 +566,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               maxlength="300"
               placeholder="Tulis pesan Anda"
               required
-            ><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+            ><?= bersihkan($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
           </div>
 
           <button type="submit">Kirim</button>
