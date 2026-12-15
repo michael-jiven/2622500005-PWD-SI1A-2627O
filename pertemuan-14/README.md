@@ -34,15 +34,15 @@ P14.
 - Formulir edit: Data record berhasil ditampilkan
 - Fitur CREATE: Berhasil
 **Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
-formulir tambah.]
+Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
+formulir tambah.
 Berhasil. Aplikasi P13 berhasil dibuka, konfisi daftar data masih sama dengan yang ada di database, formulir edit dan formulir tambah juga berhasil.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 **Lokasi direktori proyek:**
-`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 14 \ `
+`C: \ laragon \ www\ pwd\ direktori - proyek \ pertemuan - 14 \ `
 **Hasil pemeriksaan struktur direktori:**
 - `index.php`: Tersedia
 - `fungsi.php`: Tersedia
@@ -56,7 +56,7 @@ Berhasil. Aplikasi P13 berhasil dibuka, konfisi daftar data masih sama dengan ya
 - Apache: Berjalan
 - MySQL: Berjalan
 **Alamat aplikasi P14:**
-`http://localhost/pwd/[direktori - proyek]/pertemuan - 14/`
+`http://localhost/pwd/direktori - proyek/pertemuan - 14/`
 **Hasil pengujian aplikasi:**
 - Halaman utama: Dapat diakses
 - Tampilan profil dan navigasi: Sesuai
@@ -64,3 +64,23 @@ Berhasil. Aplikasi P13 berhasil dibuka, konfisi daftar data masih sama dengan ya
 **Catatan hasil pemeriksaan:** Berhasil. Struktur direktori, layanan, akses aplikasi berhasil dan berjalan sesuai yang ditulis.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada 
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_nim`
+- Nama tabel: `tbl_kontak_nim`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: Isi jumlah aktual
+- Record yang tersedia untuk pengujian: Isi ID aktual
+**Hasil pemeriksaan:**
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia : Ya
+**Catatan hasil pemeriksaan:**
+Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.
+Basis data, struktur tabel dan record yang telah diinput sudah sesuai dengan yang ada di databse db_pwd_2622500005 dan tabel tbl_kontak_2622500005
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
