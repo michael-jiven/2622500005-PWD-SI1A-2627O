@@ -100,3 +100,13 @@ Materi yang telah dipelajari:
 Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan metode POST - Memeriksa metode permintaan, aksi formulir dan primary key - Menormalisasi serta memvalidasi data masukan - Memastikan record yang akan diubah tersedia di basis data.
 **Status pembelajaran:** Selesai
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+**Hasil pemeriksaan aktual:** Struktur formulir pada mode tambah dan edit tetap sesuai. Mode tambah bisa mengirimkan atau memnbatalkan input sedangkan Mode edit tidak bisa mengirimkan atau membatalkan input baru pada P13.
