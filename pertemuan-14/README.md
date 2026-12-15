@@ -84,3 +84,19 @@ Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang te
 Basis data, struktur tabel dan record yang telah diinput sudah sesuai dengan yang ada di databse db_pwd_2622500005 dan tabel tbl_kontak_2622500005
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+**Hasil pemahaman:**
+Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan metode POST - Memeriksa metode permintaan, aksi formulir dan primary key - Menormalisasi serta memvalidasi data masukan - Memastikan record yang akan diubah tersedia di basis data.
+**Status pembelajaran:** Selesai
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14
