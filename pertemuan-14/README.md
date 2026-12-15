@@ -110,3 +110,5 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Data lama pada formulir edit: Ditampilkan
 - Tombol formulir tambah: Tersedia
 **Hasil pemeriksaan aktual:** Struktur formulir pada mode tambah dan edit tetap sesuai. Mode tambah bisa mengirimkan atau memnbatalkan input sedangkan Mode edit tidak bisa mengirimkan atau membatalkan input baru pada P13.
+
+Tes
