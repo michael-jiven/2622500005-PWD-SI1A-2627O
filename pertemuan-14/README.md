@@ -132,3 +132,17 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Nilai `aksi`: tambah
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Catatan hasil pengujian:** Pada fomrulir tambah, tombol Kirim dan Batal ditampilkan. Pada formulir edit dengna ?id=1, tombol Simpan Perubahan dan tautan batal ditampilkan dan tautan Batal mengarah ke index.php#contact tanpa mengirim perubahan. Pada ?id=999, tidak ada tombol pengiriman yang ditampilkan. Tidak ada kendala
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
