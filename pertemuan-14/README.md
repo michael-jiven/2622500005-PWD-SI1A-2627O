@@ -198,3 +198,12 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 **Hasil pemeriksaan aktual:** Seluruh data formulir (nama, email, semester, tanggal, jenis pesan, program studi, pesan) diambil melalui $_POST dan diperiksa dengna is_string() serta trim(). Kode berada di dalam blok POST setelah pemeriksaan aksi dan primary key.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## F.2 Normalisasi Data Masukan
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+**Hasil pemeriksaan aktual:** Normalisasi teks memakai trim() pada seluruh data teks. Pilihan checkbox dibatasi pada HTML dan CSS dengan in_array(). Baris normalisasi berada setelah proses foreach dan di dalam blok POST
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
