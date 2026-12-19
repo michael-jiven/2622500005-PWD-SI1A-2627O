@@ -153,3 +153,13 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Posisi pemeriksaan: Sebelum pemrosesan data formulir.
 **Hasil pemeriksaan aktual:** Pemeriksaan $_SERVER["REQUEST_METHOD"] === "POST" masih tersedia di index.php dan berada tepat sebelum pengambilan data formulri ($_POST). Tidak ada perubahan kode pada tahap ini.
 **Status:** Selesai 
+
+## E.2 Pemeriksaan Aksi Formulir
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:** Pemeriksaan aksi ditempatkan di dalam blok if($_SESSION["REQUEST_METHOD"] === "POST") dan sebelum pengambilan data formulir. Nilai yang diizinkan (tambah dan update) sesuai dengan nilai input hidden aksi pada fomrulri tambah dan edit. Aksi tidak valid ditangani dengan session, redirect dan exit.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
