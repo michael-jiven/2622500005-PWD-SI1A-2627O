@@ -163,3 +163,14 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 **Hasil pemeriksaan aktual:** Pemeriksaan aksi ditempatkan di dalam blok if($_SESSION["REQUEST_METHOD"] === "POST") dan sebelum pengambilan data formulir. Nilai yang diizinkan (tambah dan update) sesuai dengan nilai input hidden aksi pada fomrulri tambah dan edit. Aksi tidak valid ditangani dengan session, redirect dan exit.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## E.3 Validasi Primary Key
+- Berkas: `index.php`
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`
+- Batas minimum: `1`
+- Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:** Validasi primary key berada setelah pemeriksaan aksi dan sebelum pengambilan data formulir. Nilai id diambil dari $_POST["id"] ke $idInput, divalidasi dengan FILTER_VALIDATE_INT ke $idUpdate, dan hanya dijalankan untuk aksi update. ID tidak valid ditangani dengna session, redirect dan exit.
+**Status:** Selesai
