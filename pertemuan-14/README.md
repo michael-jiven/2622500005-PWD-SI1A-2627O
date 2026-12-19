@@ -212,13 +212,21 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis
 pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:**
-- Nama: Sesuai/
-- Email: Sesuai/
-- Semester: Sesuai/
-- Tanggal: Sesuai/
-- Jenis pesan: Sesuai/
-- Minat: Sesuai/
-- Program studi: Sesuai/
-- Pesan: Sesuai/
+- Nama: Sesuai
+- Email: Sesuai
+- Semester: Sesuai
+- Tanggal: Sesuai
+- Jenis pesan: Sesuai
+- Minat: Sesuai
+- Program studi: Sesuai
+- Pesan: Sesuai
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
+
+## F.4 Penyusunan Nilai Masukan
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:** Larik $oldInput memuat delapan elemen : nama, email, semester, tanggal, jenis_pesan, minat, prodi dan pesan. Semester memakai $semesterForm dan minat memakai $minatValid. Nama kunci sesuai dengan nama elemen formulir, dan tidak ada larik baru dengan nama berbeda.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
