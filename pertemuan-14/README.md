@@ -186,3 +186,15 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 **Catatan hasil pemeriksaan:** Aksi formulri tidak valid dan primary key tidak valid sudah ditangani. Pesan kesalahan disimpan melalui session, redirect ke index.php#contact dilakukan, dan pemrosesan dihentikan dengan exit pada kedua kondisi. Urutan pemeriksaan sesuai (aksi dulu, baru primary key), dan kode pengambilan data formulir baseline masih berada di bawah blok tersebut.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada 
+
+## F.1 Pengambilan Data Masukan Formulir
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+**Hasil pemeriksaan aktual:** Seluruh data formulir (nama, email, semester, tanggal, jenis pesan, program studi, pesan) diambil melalui $_POST dan diperiksa dengna is_string() serta trim(). Kode berada di dalam blok POST setelah pemeriksaan aksi dan primary key.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
