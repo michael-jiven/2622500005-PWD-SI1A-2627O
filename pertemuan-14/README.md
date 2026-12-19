@@ -111,4 +111,11 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Tombol formulir tambah: Tersedia
 **Hasil pemeriksaan aktual:** Struktur formulir pada mode tambah dan edit tetap sesuai. Mode tambah bisa mengirimkan atau memnbatalkan input sedangkan Mode edit tidak bisa mengirimkan atau membatalkan input baru pada P13.
 
-Tes
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+**Hasil pemeriksaan aktual:** Pada mode eidt (index.php?id=1#contact), formulir menampilkan data lama dan belum dapat mengirimkan perubahan karena memakai onsubmit="return false;". Pada mode tambah, tombol Kirim dan Batal masih tersedia
+**Status:** Selesai
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambhakan pada tahap berikutnya. 

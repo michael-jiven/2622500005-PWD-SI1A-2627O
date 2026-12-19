@@ -443,8 +443,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
         <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
           <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-          action="index.php" method="POST" novalidate
-          <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>
+          action="index.php" method="POST" novalidate>
           <div class="form-group">
             <label for="nama">Nama Lengkap</label><br />
 
