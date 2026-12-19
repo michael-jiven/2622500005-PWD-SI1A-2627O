@@ -230,3 +230,13 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** Larik $oldInput memuat delapan elemen : nama, email, semester, tanggal, jenis_pesan, minat, prodi dan pesan. Semester memakai $semesterForm dan minat memakai $minatValid. Nama kunci sesuai dengan nama elemen formulir, dan tidak ada larik baru dengan nama berbeda.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## F.5 Penanganan Kesalahan Validasi
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+**Hasil pemeriksaan aktual:** Percabangan count($errors) > 0 menyimpan pesan kesalahan ke $_SESSION["form_errors"] dan nilai masukan ke $_SESSION["old_input"]. Proses INSERT berada di cabang else, sehingga hanya berjalan ketika tidak ada kesalahan validasi. Kode CREATE baseline tidak dihapus.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
