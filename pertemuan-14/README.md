@@ -119,3 +119,16 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 **Hasil pemeriksaan aktual:** Pada mode eidt (index.php?id=1#contact), formulir menampilkan data lama dan belum dapat mengirimkan perubahan karena memakai onsubmit="return false;". Pada mode tambah, tombol Kirim dan Batal masih tersedia
 **Status:** Selesai
 **Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambhakan pada tahap berikutnya. 
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form - feedback`.
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: update
+- Nilai `id`: 2
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: tambah
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
