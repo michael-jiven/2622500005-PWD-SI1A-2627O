@@ -115,7 +115,7 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Berkas: `index.php`
 - Lokasi perubahan: Elemen pembuka `#contactForm`
 - Metode pengiriman: `POST`
-- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+- Atribut `onsubmit="return false;"`: Sudah dihapus
 **Hasil pemeriksaan aktual:** Pada mode eidt (index.php?id=1#contact), formulir menampilkan data lama dan belum dapat mengirimkan perubahan karena memakai onsubmit="return false;". Pada mode tambah, tombol Kirim dan Batal masih tersedia
 **Status:** Selesai
 **Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambhakan pada tahap berikutnya. 
@@ -205,5 +205,20 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Penghapusan duplikasi: `array_unique()`
 - Penyusunan ulang indeks: `array_values()`
 **Hasil pemeriksaan aktual:** Normalisasi teks memakai trim() pada seluruh data teks. Pilihan checkbox dibatasi pada HTML dan CSS dengan in_array(). Baris normalisasi berada setelah proses foreach dan di dalam blok POST
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
+
+## F.3 Validasi Data Masukan
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis
+pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+- Nama: Sesuai/
+- Email: Sesuai/
+- Semester: Sesuai/
+- Tanggal: Sesuai/
+- Jenis pesan: Sesuai/
+- Minat: Sesuai/
+- Program studi: Sesuai/
+- Pesan: Sesuai/
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
