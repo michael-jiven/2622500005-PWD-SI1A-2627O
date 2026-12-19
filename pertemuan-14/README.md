@@ -146,3 +146,10 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 **Catatan hasil pengujian:** Pada fomrulir tambah, tombol Kirim dan Batal ditampilkan. Pada formulir edit dengna ?id=1, tombol Simpan Perubahan dan tautan batal ditampilkan dan tautan Batal mengarah ke index.php#contact tanpa mengirim perubahan. Pada ?id=999, tidak ada tombol pengiriman yang ditampilkan. Tidak ada kendala
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## E.1 Pemeriksaan Metode Permintaan
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir.
+**Hasil pemeriksaan aktual:** Pemeriksaan $_SERVER["REQUEST_METHOD"] === "POST" masih tersedia di index.php dan berada tepat sebelum pengambilan data formulri ($_POST). Tidak ada perubahan kode pada tahap ini.
+**Status:** Selesai 
