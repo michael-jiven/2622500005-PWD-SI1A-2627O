@@ -578,15 +578,14 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             ><?= bersihkan($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
           </div>
 
-          <?php if ($modeEdit): ?>
-            <p>
-              Formulir edit sedang dalam tahap penyajian data. 
-              Penyimpanan perubahan akan diterapkan pada P14.
-            </p>
-          <?php else: ?>
+          <?php if ($modeEdit && $recordDitemukan): ?>
+            <button type="submit">Simpan Perubahan</button>
+            <a href="index.php#contact">Batal</a>
+          <?php elseif (!$modeEdit): ?>
             <button type="submit">Kirim</button>
-            <button type="reset">Batal</button>
+            <button type="reset">Reset</button>
           <?php endif; ?>
+
           <p id="formFeedback"></p>
         </form>
 
