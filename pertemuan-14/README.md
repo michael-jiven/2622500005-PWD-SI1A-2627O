@@ -174,3 +174,15 @@ Klik edit pada tampilan data lama di localhost - Perubhaan data menggunakan meto
 - Penanganan primary key tidak valid: Session, redirect, dan `exit`.
 **Hasil pemeriksaan aktual:** Validasi primary key berada setelah pemeriksaan aksi dan sebelum pengambilan data formulir. Nilai id diambil dari $_POST["id"] ke $idInput, divalidasi dengan FILTER_VALIDATE_INT ke $idUpdate, dan hanya dijalankan untuk aksi update. ID tidak valid ditangani dengna session, redirect dan exit.
 **Status:** Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+**Catatan hasil pemeriksaan:** Aksi formulri tidak valid dan primary key tidak valid sudah ditangani. Pesan kesalahan disimpan melalui session, redirect ke index.php#contact dilakukan, dan pemrosesan dihentikan dengan exit pada kedua kondisi. Urutan pemeriksaan sesuai (aksi dulu, baru primary key), dan kode pengambilan data formulir baseline masih berada di bawah blok tersebut.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada 
