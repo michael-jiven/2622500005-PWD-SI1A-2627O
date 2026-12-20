@@ -270,3 +270,12 @@ pesan, minat, program studi, dan pesan.
 - Variabel statement: `$stmtUpdate`
 **Hasil pemeriksaan aktual:** Fungsi mysqli_prepare() dipanggil dengan koneksi $koneksi dan kueri $sqlUpdate, hasilnya pada $stmtUpdate. Kode diletakkan tepat setelah deklarasi $sqlUpdate di cabang update.
 **Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+**Hasil pemeriksaan aktual:** Pengikatan parameter memakai mysqli_stmt_bind_param() pada $stmtUpdate dengan string tipe ssissssi. Ada sembilan placeholder pada $sqlUpdate dan sembilan variabel ayng diikat, dengan urutan $nama, $email, $semesterValid, $tanggal, $jenisPesan, $minat, $prodi, $pesan, $idUpdate. Urutan dan tipe sesuai dengan kueri.
+**Status:** Selesai
