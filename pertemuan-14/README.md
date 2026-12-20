@@ -323,3 +323,12 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** Variabel $updateGagal bernilai true bila aksi update adn terdapat pesan di $_SESSION["form_errors"]. Jika gagal, tujuan redirect index.php?id={id}#contact. Jika berhasil atauu proses CREATE, tujuan index.php#contact. header() dan exit berada di akhir blok POST dan hanya ada satu redirect.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## H.3 Pemertahanan Konteks Edit
+**Hasil pemeriksaan kode:**
+- Kondisi kegagalan UPDATE: [Sesuai/Belum sesuai]
+- Primary key disertakan pada tujuan redirect ketika gagal: [Ya/Tidak]
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+**Catatan hasil pemeriksaan:** Kondisi $updateGagal memakai aksi update dan pesan di $_SESSION["form_errors"] sehingga mencakup kegagaln validsai record tidak ditemukan, statement gagal disiapkan dan eksekusi UPDATE gagal. Ketika gagal, tujuan redirect index.php?id={id}#contact memuat id yang sama. Ketika berhasil, tujuan redirect index.php#contact tanpa id
+**Status:** Selesai
