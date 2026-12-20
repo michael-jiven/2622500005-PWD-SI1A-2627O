@@ -240,3 +240,16 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** Percabangan count($errors) > 0 menyimpan pesan kesalahan ke $_SESSION["form_errors"] dan nilai masukan ke $_SESSION["old_input"]. Proses INSERT berada di cabang else, sehingga hanya berjalan ketika tidak ada kesalahan validasi. Kode CREATE baseline tidak dihapus.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_nim`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+**Hasil pemeriksaan aktual:** Pemeriksaan keberadaan record memakai kueri SELECT id FROM tbl_kontak_2622500005 WHERE id = ? yang disiapkan dengna mysqli_prepare(). Parammeter $idUpdate diikat dengan tipe i, hasil dibaca dengna mysqli_stmt_result() dan dicek dengna mysqli_num_rows() sehingga $recordAda bernilai true hanya jika ada satu record. Hasil dibebaskan dan statement ditutup.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
