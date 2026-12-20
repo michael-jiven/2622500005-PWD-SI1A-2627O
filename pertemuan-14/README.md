@@ -303,3 +303,12 @@ pesan, minat, program studi, dan pesan.
 **Catatan hasil pemeriksaan:** Cabang UPDATE sudah menangani record yang tidak ditermukan, kueri yang gagal disiapkan, eksekusi yang gagal, dan eksekusi yang berhasil. Nilai masukan dipertahnkan lewat $_SESSION["old_input"] ketika gagal, statement ditutup dengan mysqli_stmt_close(), dan kode CREATE tetap ada di cabang else.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## H.1 Memahami Pola PRG
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+**Hasil pemeriksaan aktual:** Formulir tambah dan edit memakai method="POST". Blok pemrosesan POST berada sebelum HTML ditampilkan dan diakhiri header("Location: index.php#contact").
+**Status:** Selesai
