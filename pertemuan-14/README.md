@@ -373,3 +373,13 @@ pesan, minat, program studi, dan pesan.
 [Tuliskan hasil pemeriksaan aktual.]
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak ada
+
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input:
+Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+**Catatan hasil pemeriksaan:** $nilaiForm memakai $dataEdit ketika record ditemukan dan tidak ada masukan sebelumnya, dan memakai $oldInput ketika masukan sebelumnya tersedia. $minatForm memakai kondisi yang samam dengan $recordDitemukan && !$hasOldInput. Keduanya berada setelah pengambilan nilai session.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:** Tidak ada

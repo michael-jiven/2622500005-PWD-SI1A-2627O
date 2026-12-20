@@ -320,12 +320,12 @@ $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
 // Menentukan sumber nilai awal formulir
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
 
-// Mengubah data minat dari database menjadi larik. 
-$minatForm = $recordDitemukan
-? array_map("trim", explode(",", $dataEdit["minat"]))
-: ($oldInput["minat"] ?? []);
+// P14 : Modif mengubah data minat dari database menjadi larik. 
+$minatForm = ($recordDitemukan && !$hasOldInput)
+  ? array_map("trim", explode(",", $dataEdit["minat"]))
+  : ($oldInput["minat"] ?? []);
 
 // P6
 $nim = "2622500005";
