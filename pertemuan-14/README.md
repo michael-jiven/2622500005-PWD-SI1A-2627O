@@ -279,3 +279,13 @@ pesan, minat, program studi, dan pesan.
 - Primary key: `$idUpdate`
 **Hasil pemeriksaan aktual:** Pengikatan parameter memakai mysqli_stmt_bind_param() pada $stmtUpdate dengan string tipe ssissssi. Ada sembilan placeholder pada $sqlUpdate dan sembilan variabel ayng diikat, dengan urutan $nama, $email, $semesterValid, $tanggal, $jenisPesan, $minat, $prodi, $pesan, $idUpdate. Urutan dan tipe sesuai dengan kueri.
 **Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:** Eksekusi UPDATE memakai mysqli_stmt_execute($stmtUpdate) yang dipanggil setelah mysqli_stmt_bind_param() di dalam if ($stmtUpdate). Hasil berhasil menyimpan di $_SESSION["status_validasi"] dan menghapus form_errors serta old_input. Hasil gagal menyimpan pesan di $_SESSION["form_errrors"] dan mempertahankan nilai masukan di $_SESSION["old_input"]. Statement ditutup dengan mysqli_stmt_close().
+**Status:** Selesai
