@@ -402,3 +402,17 @@ Sesuai
 **Catatan hasil pengujian:** Pada record ID 1, seluruh elemn formulir edit menampilkna data awal seusai record. Setelah Semester diubah menjadi 0 lalu disimpan, browser kembali ke index.php?id=1#contact, pesan kesalahan semester tampil dan seluruh nilai yang dikirim sebelumnya (nama, email, semester, tanggal, radio, checkbox, select, pesan) tampil kembali. Setelah halaman di refresh, nilai kebali ke data dari database
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+**Hasil pengujian primary key tidak valid:**
+- ID yang diuji: abc, 9999, 0
+- Pesan kesalahan: Ditampilkan
+- Formulir: Diblokir
+**Hasil pengujian record tidak ditemukan:**
+- ID yang diuji: 9999
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+**Catatan hasil pengujian:** Pada ?id=abc, pesna "ID data tida valid" ditampilkan. Formulir tidak memiliki tombol Simpan Perubhana maupun input tersembunyi sehingga tidak dapat dikirim. Pada ?id=9999, pesan "Data dengan ID tersebut tidak ditemukan" ditampilkan, formulir edit tidak beridi data dan tombol Simpan Perubahan tidak tersedia.
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak ada
