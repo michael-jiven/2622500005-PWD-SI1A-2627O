@@ -416,3 +416,16 @@ Sesuai
 **Catatan hasil pengujian:** Pada ?id=abc, pesna "ID data tida valid" ditampilkan. Formulir tidak memiliki tombol Simpan Perubhana maupun input tersembunyi sehingga tidak dapat dikirim. Pada ?id=9999, pesan "Data dengan ID tersebut tidak ditemukan" ditampilkan, formulir edit tidak beridi data dan tombol Simpan Perubahan tidak tersedia.
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak ada
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: update
+- Primary key: 99
+**Hasil pemeriksaan record tidak ditemukan:**
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+**Catatan hasil pemeriksaan:** Pada mode tambah, forulri hanya mengirim input tersembunyi aksi bernilai tambah tanpa primary key. Pada mode edit dengan ?id=1 formulir mengirim aksi bernilai update dan id bernilai 1. Pada ?id=9999, tidak ada input tersembunyi aksi maupun id, sehingga aksi UPDATE dan primary key tidak dikirimkan
+**Status:** Selesai 
