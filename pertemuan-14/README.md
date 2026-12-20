@@ -362,3 +362,14 @@ pesan, minat, program studi, dan pesan.
 **Catatan hasil pemeriksaan:** Penyimpanan $oldInput ke $_SESSION["old_input"] tersedia pada validasi gagal, record tidak ditemukan, kueri UPDATE gagal disiapkan, dan eksekusi UPDATE gagal.
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak ada
+
+## I.2 Pengambilan Nilai Masukan dari Session
+**Hasil pemeriksaan kode:**
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+**Catatan hasil pemeriksaan:** $oldInput diambil dari $_SESSION["old_input"] dengan nilai awal larik kosong. $hasOldInput dideklarasikan tepat setelahnya memakai isset($_SESSION["old_input"]). Penghapusan unset($_SESSION["old_input"]) berada setelah keduanya, dan seluruh urutan ini berada sebelum penentuan sumber nilai formulir
+[Tuliskan hasil pemeriksaan aktual.]
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:** Tidak ada
