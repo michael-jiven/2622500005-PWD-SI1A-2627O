@@ -423,9 +423,23 @@ Sesuai
 - Primary key: Tidak dikirimkan
 **Hasil pemeriksaan formulir edit:**
 - Nilai `aksi`: update
-- Primary key: 99
+- Primary key: 9999
 **Hasil pemeriksaan record tidak ditemukan:**
 - Aksi UPDATE: Tidak dikirimkan
 - Primary key UPDATE: Tidak dikirimkan
 **Catatan hasil pemeriksaan:** Pada mode tambah, forulri hanya mengirim input tersembunyi aksi bernilai tambah tanpa primary key. Pada mode edit dengan ?id=1 formulir mengirim aksi bernilai update dan id bernilai 1. Pada ?id=9999, tidak ada input tersembunyi aksi maupun id, sehingga aksi UPDATE dan primary key tidak dikirimkan
 **Status:** Selesai 
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+**Hasil pemeriksaan record ditemukan:**
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+**Hasil pemeriksaan record tidak ditemukan:**
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Hasil pemeriksaan mode tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Catatan hasil pengujian:** Pada record yang tersedia ?id=1, data awal ditampilkan, tombol Simpan Perubahan dan tautan Batas atmbpil, dan tautan Batal mengarah ke index.php#contact. Pada ?id=9999, pesan data tidak ditemukan tampil dan tombol pengiriman tidak tersedia. Pada mode tambah, tombol Kirim dan tombol reset tetap tampil
+**Status:** Selesai
