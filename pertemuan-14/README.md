@@ -383,3 +383,22 @@ Sesuai
 **Catatan hasil pemeriksaan:** $nilaiForm memakai $dataEdit ketika record ditemukan dan tidak ada masukan sebelumnya, dan memakai $oldInput ketika masukan sebelumnya tersedia. $minatForm memakai kondisi yang samam dengan $recordDitemukan && !$hasOldInput. Keduanya berada setelah pengambilan nilai session.
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:** Tidak ada
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+**Data record yang diuji:**
+- ID record: 1
+- Nama: michael
+**Hasil pengujian:**
+| Elemen formulir | Hasil tampilan |
+| -------------------- | --------------------- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+**Catatan hasil pengujian:** Pada record ID 1, seluruh elemn formulir edit menampilkna data awal seusai record. Setelah Semester diubah menjadi 0 lalu disimpan, browser kembali ke index.php?id=1#contact, pesan kesalahan semester tampil dan seluruh nilai yang dikirim sebelumnya (nama, email, semester, tanggal, radio, checkbox, select, pesan) tampil kembali. Setelah halaman di refresh, nilai kebali ke data dari database
+**Status pengujian:** Berhasil
+**Catatan kendala:** Tidak
