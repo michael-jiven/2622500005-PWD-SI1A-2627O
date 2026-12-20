@@ -289,3 +289,17 @@ pesan, minat, program studi, dan pesan.
 - Penutupan statement: `mysqli_stmt_close()`
 **Hasil pemeriksaan aktual:** Eksekusi UPDATE memakai mysqli_stmt_execute($stmtUpdate) yang dipanggil setelah mysqli_stmt_bind_param() di dalam if ($stmtUpdate). Hasil berhasil menyimpan di $_SESSION["status_validasi"] dan menghapus form_errors serta old_input. Hasil gagal menyimpan pesan di $_SESSION["form_errrors"] dan mempertahankan nilai masukan di $_SESSION["old_input"]. Statement ditutup dengan mysqli_stmt_close().
 **Status:** Selesai
+
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+**Catatan hasil pemeriksaan:** Cabang UPDATE sudah menangani record yang tidak ditermukan, kueri yang gagal disiapkan, eksekusi yang gagal, dan eksekusi yang berhasil. Nilai masukan dipertahnkan lewat $_SESSION["old_input"] ketika gagal, statement ditutup dengan mysqli_stmt_close(), dan kode CREATE tetap ada di cabang else.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
