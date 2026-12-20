@@ -332,3 +332,12 @@ pesan, minat, program studi, dan pesan.
 - Tujuan redirect ketika berhasil: `index.php#contact`
 **Catatan hasil pemeriksaan:** Kondisi $updateGagal memakai aksi update dan pesan di $_SESSION["form_errors"] sehingga mencakup kegagaln validsai record tidak ditemukan, statement gagal disiapkan dan eksekusi UPDATE gagal. Ketika gagal, tujuan redirect index.php?id={id}#contact memuat id yang sama. Ketika berhasil, tujuan redirect index.php#contact tanpa id
 **Status:** Selesai
+
+## H.3 Pemertahanan Konteks Edit
+**Hasil pemeriksaan kode:**
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+**Catatan hasil pemeriksaan:** Pesan kesalahan tersedia melalui $errors dengna kelas form-feedback_errro, dan pesan keberhasilan terseida melalui $statusValidasi dengan kelas form_-feedback-success. Keduanya ditampilkan dengan bersihkan() dan berada sebelum formulir Kontak. Pesan kesalahan diprioritaskan di atas pesan keberhasilan.
+**Status:** Selesai
