@@ -262,3 +262,11 @@ pesan, minat, program studi, dan pesan.
 - Penggabungan pilihan minat: `implode(", ", $minatValid)
 **Hasil pemeriksaan aktual:** Kueri UPDATE $sqlUpdate memperbarui delapan atribut (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) pada tabel tbl_kontak_2622500005 dengna okndisi WHERE id = ?. Pilihan minat digabung dengna implode sebelum dipakai. Kolom pada kueri sesuai dengan struktur tabel.
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+**Hasil pemeriksaan aktual:** Fungsi mysqli_prepare() dipanggil dengan koneksi $koneksi dan kueri $sqlUpdate, hasilnya pada $stmtUpdate. Kode diletakkan tepat setelah deklarasi $sqlUpdate di cabang update.
+**Status:** Selesai

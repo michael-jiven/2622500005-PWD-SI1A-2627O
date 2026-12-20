@@ -206,6 +206,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $_SESSION["form_errors"] = ["Data yagn akan diubah tidak ditemukan atau tidak dapat diperiksa."];
     $_SESSION["old_input"] = $oldInput;
     } else {
+      $minat = implode(", ", $minatValid);
+
+      $sqlUpdate = "UPDATE tbl_kontak_2622500005 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+      $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+    }
+  } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
