@@ -443,3 +443,12 @@ Sesuai
 - Tombol Batal: Ditampilkan
 **Catatan hasil pengujian:** Pada record yang tersedia ?id=1, data awal ditampilkan, tombol Simpan Perubahan dan tautan Batas atmbpil, dan tautan Batal mengarah ke index.php#contact. Pada ?id=9999, pesan data tidak ditemukan tampil dan tombol pengiriman tidak tersedia. Pada mode tambah, tombol Kirim dan tombol reset tetap tampil
 **Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+**Catatan hasil pengujian:** Kondisi if (!blokirForm) dipasang sebelum <form> dan endif setelah </form>. Pada kondisi normal, formulir tampil. Dengan $blokirForm = true sementara, formulir tidak tampil. Setelah baris sementara dihapus, formulir tampil kembali
+**Status:** Selesai
