@@ -452,3 +452,17 @@ Sesuai
 - Perintah pengujian sementara: Sudah dihapus
 **Catatan hasil pengujian:** Kondisi if (!blokirForm) dipasang sebelum <form> dan endif setelah </form>. Pada kondisi normal, formulir tampil. Dengan $blokirForm = true sementara, formulir tidak tampil. Setelah baris sementara dihapus, formulir tampil kembali
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+**Data record yang diuji:**
+- ID record: 1
+- Nama sebelum UPDATE: jiven
+- Nama setelah UPDATE: Karunia
+**Hasil pengujian:**
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+**Catatan hasil pengujian:** Pada record ID 1, nama diubah dari "jiven" menjadi "Karunia", email diubah dari "jiven@gmail.com" menjadi "karunia@gmail.com", checkbox yagn awalnya "CSS" menjadi "HTML,CSS"
+**Status:** Berhasil
+**Catatan kendala:** Tidak ada
