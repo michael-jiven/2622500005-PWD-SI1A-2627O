@@ -198,8 +198,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       if ($hasiliCek) mysqli_free_result($hasilCek);
     }
-    
+
+    mysqli_stmt_close($stmtCek); 
   }
+
+  if (!$recordAda) { 
+    $_SESSION["form_errors"] = ["Data yagn akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+    $_SESSION["old_input"] = $oldInput;
     } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);

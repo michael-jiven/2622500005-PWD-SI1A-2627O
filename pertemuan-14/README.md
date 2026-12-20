@@ -253,3 +253,12 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** Pemeriksaan keberadaan record memakai kueri SELECT id FROM tbl_kontak_2622500005 WHERE id = ? yang disiapkan dengna mysqli_prepare(). Parammeter $idUpdate diikat dengan tipe i, hasil dibaca dengna mysqli_stmt_result() dan dicek dengna mysqli_num_rows() sehingga $recordAda bernilai true hanya jika ada satu record. Hasil dibebaskan dan statement ditutup.
 **Status:** Selesai
 **Catatan kendala:** Tidak ada
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_nim`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)
+**Hasil pemeriksaan aktual:** Kueri UPDATE $sqlUpdate memperbarui delapan atribut (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) pada tabel tbl_kontak_2622500005 dengna okndisi WHERE id = ?. Pilihan minat digabung dengna implode sebelum dipakai. Kolom pada kueri sesuai dengan struktur tabel.
+**Status:** Selesai
