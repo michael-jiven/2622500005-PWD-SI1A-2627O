@@ -289,6 +289,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
 
+  // P14 : PRG; Pertahankan konteks edit jika proses UPDATE gagal. 
+  $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+
+  $tujuan = $updateGagal
+    ? "index.php?id=" . $idUpdate . "#contact"
+    : "index.php#contact";
+    
   // Mengarahkan kembali browser ke halaman GET.
   header("Location: index.php#contact");
   exit();

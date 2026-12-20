@@ -312,3 +312,14 @@ pesan, minat, program studi, dan pesan.
 - Penyimpanan pesan sementara: Session
 **Hasil pemeriksaan aktual:** Formulir tambah dan edit memakai method="POST". Blok pemrosesan POST berada sebelum HTML ditampilkan dan diakhiri header("Location: index.php#contact").
 **Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+**Hasil pemeriksaan aktual:** Variabel $updateGagal bernilai true bila aksi update adn terdapat pesan di $_SESSION["form_errors"]. Jika gagal, tujuan redirect index.php?id={id}#contact. Jika berhasil atauu proses CREATE, tujuan index.php#contact. header() dan exit berada di akhir blok POST dan hanya ada satu redirect.
+**Status:** Selesai
+**Catatan kendala:** Tidak ada
