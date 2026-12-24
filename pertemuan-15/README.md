@@ -38,3 +38,28 @@ CRUD.
 **Catatan hasil pemeriksaan:** Website local bisa dibuka, formulir berhasil di input, data berhasil disimpan ke database db_pwd_2622500005 tbl_kontak_2622500005, edit perubahan data berhasil disimpan
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada 
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 15 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `db - p14 - db_pwd_nim.sql`: Tersedia
+- Direktori `img/` dan berkas `foto - profil.jpg`: Tersedia
+**Hasil pemeriksaan layanan:**
+- Apache: Berjalan
+- MySQL: Berjalan
+**Alamat aplikasi P15:**
+`http://localhost/pwd/[direktori - proyek]/pertemuan - 15/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+**Catatan hasil pemeriksaan:** Pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi berhasil. 
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
